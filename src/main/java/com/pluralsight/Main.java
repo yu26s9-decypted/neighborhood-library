@@ -85,19 +85,19 @@ public class Main {
 
     }
 
-    public static int userSelectedCheckoutKioskOption() {
+    public static String userSelectedCheckoutKioskOption() {
         String checkoutKioskPrompt = """
                 Neighborhood Library Checkout
                 C - Check In a book
-                2 - Go back to the home screen
+                X - Go back to the home screen
            
                 """;
         boolean isValidInput = false;
-        int input = 0;
+        String input = "";
         while(!isValidInput) {
             try {
                 System.out.printf(checkoutKioskPrompt);
-                input = scanner.nextInt();
+                input = scanner.nextLine();
                 scanner.nextLine();
                 isValidInput = true;
             } catch (InputMismatchException e) {
@@ -113,7 +113,7 @@ public class Main {
       for (Book book : books) {
           if (book.isCheckedOut() == false) {
 
-              System.out.println(book);
+              System.out.printf("\n ID: %d ISBN: %s Title: %s", book.getId(), book.getIsbn(), book.getTitle());
           }
           }
       }
@@ -124,7 +124,11 @@ public class Main {
               System.out.println(book);
           }
 
-          userSelectedCheckoutKioskOption();
+
+
+
+
+
           }
       }
 
