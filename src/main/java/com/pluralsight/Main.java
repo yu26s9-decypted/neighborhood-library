@@ -1,0 +1,36 @@
+package com.pluralsight;
+
+import com.pluralsight.model.Book;
+
+public class Main {
+    static void main() {
+        Book[] books = new Book[20];
+
+        int numberOfbBooks;
+
+        books[0] = new Book(101, "9780439708180", "Harry Potter and the Sorcerer's Stone", false, "");
+        books[1] = new Book(102, "9780439064873", "Harry Potter and the Chamber of Secrets", true, "Andy");
+        books[2] = new Book(103, "9780618640157", "The Lord of the Rings: The Fellowship of the Ring", false, "");
+        books[3] = new Book(104, "9780618640188", "The Lord of the Rings: The Two Towers", false, "");
+        books[4] = new Book(105, "9780618640195", "The Lord of the Rings: The Return of the King", true, "Sarah");
+        books[5] = new Book(106, "9780307474278", "The Da Vinci Code", false, "");
+        books[6] = new Book(107, "9781451673319", "Fahrenheit 451", false, "");
+        books[7] = new Book(108, "9780061120084", "To Kill a Mockingbird", true, "Michael");
+        books[8] = new Book(109, "9780743273565", "The Great Gatsby", false, "");
+        books[9] = new Book(110, "9780316769488", "The Catcher in the Rye", false, "");
+        books[10] = new Book(111, "9780141439600", "Pride and Prejudice", true, "Emma");
+        books[11] = new Book(112, "9780385472579", "Zen and the Art of Motorcycle Maintenance", false, "");
+        books[12] = new Book(113, "9780553386790", "A Game of Thrones", true, "Chris");
+        books[13] = new Book(114, "9780060850524", "Brave New World", false, "");
+        books[14] = new Book(115, "9780140283334", "1984", true, "Alex");
+        books[15] = new Book(116, "9780307387899", "The Road", false, "");
+        books[16] = new Book(117, "9780374533557", "Sapiens: A Brief History of Humankind", false, "");
+        books[17] = new Book(118, "9780596009205", "Head First Java", true, "Taylor");
+        books[18] = new Book(119, "9780134685991", "Effective Java", false, "");
+        books[19] = new Book(120, "9781491950357", "Clean Code", true, "Jordan");
+
+        numberOfbBooks = 20;
+    }
+
+    static void
+}
