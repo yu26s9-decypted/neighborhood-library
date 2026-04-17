@@ -55,5 +55,15 @@ public class Book {
         return checkedOutTo;
     }
 
+    @Override
+    public String toString() {
+        return "ID: " + id +
+                ", ISBN: " + isbn +
+                ", Title: " + title +
+                ", Checked Out: " + isCheckedOut +
+                ", Checked Out To: " + checkedOutTo;
+    }
+
+
 
 }

@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Console {
 
-    private static final Scanner scanner = new Scanner(System.in);
+    public static final Scanner scanner = new Scanner(System.in);
 
 
     public static double askForDouble(String prompt) {

@@ -1,8 +1,14 @@
 package com.pluralsight;
 
 import com.pluralsight.model.Book;
+import com.pluralsight.ui.Console;
+
+import java.util.Arrays;
+import java.util.InputMismatchException;
+import java.util.Scanner;
 
 public class Main {
+    public static Scanner scanner = new Scanner(System.in);
     static void main() {
         Book[] books = new Book[20];
 
@@ -30,7 +36,86 @@ public class Main {
         books[19] = new Book(120, "9781491950357", "Clean Code", true, "Jordan");
 
         numberOfbBooks = 20;
+
+        String homeScreenPrompt = """
+                ==== Library Selfcheckout ====
+                What would you like to do today?
+                1. Show Available Books
+                2. Show Checkout Books
+                3. Exit 
+
+                """;
+
+
+        int command;
+        do {
+            command = Console.askForInt(homeScreenPrompt);
+
+            switch (command) {
+                case 1:
+                    listAllBooks(books, numberOfbBooks);
+                    break;
+            }
+        } while (command != 3);
+        System.out.printf("Thank you! Have a nice day.");
     }
 
-    static void
+    public static int userHomeScreenOption() {
+        boolean isValidInput = false;
+        int input = 0;
+
+
+        while (!isValidInput){
+            try{
+
+                input = scanner.nextInt();
+                System.out.printf("Input" + input);
+                isValidInput = true;
+            } catch (InputMismatchException e) {
+                System.out.printf("Mismatch Input Error. Please try again.");
+                scanner.nextLine();
+            }
+        }
+        return  input;
+
+
+
+
+    }
+
+    public static int userSelectedCheckoutKioskOption() {
+        String checkoutKioskPrompt = """
+                Neighborhood Library Checkout
+                1 - List all vehicles
+                2 - Search by make/model
+           
+                """;
+        boolean isValidInput = false;
+        int input = 0;
+        while(!isValidInput) {
+            try {
+                System.out.printf(checkoutKioskPrompt);
+                input = scanner.nextInt();
+                scanner.nextLine();
+                isValidInput = true;
+            } catch (InputMismatchException e) {
+                System.out.printf("Mismatch Input Error. Please try again.");
+                scanner.nextLine();
+            }
+        }
+        return  input;
+    }
+
+    public static void listAllBooks(Book[] books, int numberOfBooks){
+       displayBooks(books, numberOfBooks);
+    }
+
+    public static void displayBooks(Book[] books, int numberOfBooks){
+        for(int i = 0; i < numberOfBooks; i++){
+            Book b = books[i];
+            System.out.println(b.toString());
+        }
+    }
 }
+
+
