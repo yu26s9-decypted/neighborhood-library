@@ -12,6 +12,7 @@ public class Main {
     static void main() {
         Book[] books = new Book[20];
 
+
         int numberOfbBooks;
 
         books[0] = new Book(101, "9780439708180", "Harry Potter and the Sorcerer's Stone", false, "");
@@ -140,7 +141,19 @@ public class Main {
             }
         }
 
+        String userInput = "";
 
+        do {
+            userInput = userSelectedCheckInKioskOption().toUpperCase();
+
+            switch (userInput) {
+                case "C":
+                    checkOutBook(books);
+                case "X":
+                    break;
+            }
+        } while (!userInput.equalsIgnoreCase("x"));
+        System.out.println("Thank you.");
     }
 
     public static void listCheckoutBooks(Book[] books) {
@@ -157,7 +170,6 @@ public class Main {
             userInput = (userSelectedCheckoutKioskOption()).toUpperCase();
             switch (userInput) {
                 case "C":
-                    System.out.printf("Selected C");
                     checkInBook(books);
                     break;
                 case "X":
@@ -165,11 +177,37 @@ public class Main {
                     break;
             }
         } while (!userInput.equalsIgnoreCase("X"));
-        System.out.printf("Thank you! Have a nice day.");
+        System.out.println("Thank you.");
 
 
     }
 
+
+    public static String checkOutBook(Book[] books){
+        int askForBookId = Console.askForInt("What is the ID of the book?");
+        String userMessage = "";
+        String askName = "";
+        for (Book book: books){
+            if(askForBookId == book.getId()){
+                if(book.isCheckedOut())
+                    userMessage = "This book is marked as Checked Out.";
+                else {
+                    askName = Console.askForString("What is your name");
+
+                        book.setCheckedOut(true);
+                        book.setCheckedOutTo(askName);
+                        userMessage = "Thank you.";
+
+                }
+                System.out.printf("\n ID: %d ISBN: %s Title: %s Checked Out To: %s", book.getId(), book.getIsbn(), book.getTitle(), book.getCheckedOutTo());
+
+
+            }
+
+        }
+        System.out.printf("\n %s", userMessage);
+        return  userMessage + askName;
+    }
 
 
 
@@ -186,7 +224,7 @@ public class Main {
                     System.out.printf("\n ID: %d ISBN: %s Title: %s Checked Out To: %s", book.getId(), book.getIsbn(), book.getTitle(), book.getCheckedOutTo());
                     if(askName.equalsIgnoreCase(book.getCheckedOutTo())){
                         book.setCheckedOut(false);
-                        book.setCheckedOutTo(askName);
+                        book.setCheckedOutTo("");
                         userMessage = "Thank you for returning your book";
                     }
                 }
@@ -199,5 +237,8 @@ public class Main {
         return  userMessage + askName;
     }
 }
+
+
+
 
 
