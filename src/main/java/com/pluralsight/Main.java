@@ -47,16 +47,18 @@ public class Main {
                 """;
 
 
-        int command;
+        int userInput;
         do {
-            command = Console.askForInt(homeScreenPrompt);
+            userInput = Console.askForInt(homeScreenPrompt);
 
-            switch (command) {
+            switch (userInput) {
                 case 1:
-                    listAllBooks(books, numberOfbBooks);
+                    listAvailableBooks(books);
                     break;
+                case 2:
+                    listCheckedoutBooks(books);
             }
-        } while (command != 3);
+        } while (userInput != 3);
         System.out.printf("Thank you! Have a nice day.");
     }
 
@@ -86,8 +88,8 @@ public class Main {
     public static int userSelectedCheckoutKioskOption() {
         String checkoutKioskPrompt = """
                 Neighborhood Library Checkout
-                1 - List all vehicles
-                2 - Search by make/model
+                C - Check In a book
+                2 - Go back to the home screen
            
                 """;
         boolean isValidInput = false;
@@ -106,12 +108,31 @@ public class Main {
         return  input;
     }
 
-    public static void listAllBooks(Book[] books, int numberOfBooks){
-       displayBooks(books, numberOfBooks);
-    }
+    public static void listAvailableBooks(Book[] books){
+    System.out.printf("Available Books:");
+      for (Book book : books) {
+          if (book.isCheckedOut() == false) {
 
-    public static void displayBooks(Book[] books, int numberOfBooks){
-        for(int i = 0; i < numberOfBooks; i++){
+              System.out.println(book);
+          }
+          }
+      }
+    public static void listCheckedoutBooks(Book[] books){
+    System.out.println("Books currently checked out: ");
+      for (Book book : books) {
+          if (book.isCheckedOut() == true) {
+              System.out.println(book);
+          }
+
+          userSelectedCheckoutKioskOption();
+          }
+      }
+
+
+
+
+    public static void displayBooks(Book[] books){
+        for(int i = 0; i < books.length ; i++){
             Book b = books[i];
             System.out.println(b.toString());
         }
