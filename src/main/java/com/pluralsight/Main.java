@@ -3,12 +3,12 @@ package com.pluralsight;
 import com.pluralsight.model.Book;
 import com.pluralsight.ui.Console;
 
-import java.util.Arrays;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
     public static Scanner scanner = new Scanner(System.in);
+
     static void main() {
         Book[] books = new Book[20];
 
@@ -43,7 +43,7 @@ public class Main {
                 1. Show Available Books
                 2. Show Checkout Books
                 3. Exit 
-
+                
                 """;
 
 
@@ -56,7 +56,7 @@ public class Main {
                     listAvailableBooks(books);
                     break;
                 case 2:
-                    listCheckedoutBooks(books);
+                    listCheckoutBooks(books);
             }
         } while (userInput != 3);
         System.out.printf("Thank you! Have a nice day.");
@@ -67,8 +67,8 @@ public class Main {
         int input = 0;
 
 
-        while (!isValidInput){
-            try{
+        while (!isValidInput) {
+            try {
 
                 input = scanner.nextInt();
                 System.out.printf("Input" + input);
@@ -78,68 +78,125 @@ public class Main {
                 scanner.nextLine();
             }
         }
-        return  input;
-
-
+        return input;
 
 
     }
+
+//    Begin Kiosk Option
 
     public static String userSelectedCheckoutKioskOption() {
         String checkoutKioskPrompt = """
                 Neighborhood Library Checkout
                 C - Check In a book
                 X - Go back to the home screen
-           
+                
                 """;
         boolean isValidInput = false;
         String input = "";
-        while(!isValidInput) {
+        while (!isValidInput) {
             try {
                 System.out.printf(checkoutKioskPrompt);
-                input = scanner.nextLine();
-                scanner.nextLine();
                 isValidInput = true;
+                input = scanner.nextLine();
             } catch (InputMismatchException e) {
                 System.out.printf("Mismatch Input Error. Please try again.");
                 scanner.nextLine();
             }
         }
-        return  input;
+        return input;
     }
 
-    public static void listAvailableBooks(Book[] books){
-    System.out.printf("Available Books:");
-      for (Book book : books) {
-          if (book.isCheckedOut() == false) {
-
-              System.out.printf("\n ID: %d ISBN: %s Title: %s", book.getId(), book.getIsbn(), book.getTitle());
-          }
-          }
-      }
-    public static void listCheckedoutBooks(Book[] books){
-    System.out.println("Books currently checked out: ");
-      for (Book book : books) {
-          if (book.isCheckedOut() == true) {
-              System.out.println(book);
-          }
-
-
-
-
-
-
-          }
-      }
-
-
-
-
-    public static void displayBooks(Book[] books){
-        for(int i = 0; i < books.length ; i++){
-            Book b = books[i];
-            System.out.println(b.toString());
+    public static String userSelectedCheckInKioskOption() {
+        String checkoutKioskPrompt = """
+                Neighborhood Library Checkout
+                C - Check Out a book
+                X - Go back to the home screen
+                
+                """;
+        boolean isValidInput = false;
+        String input = "";
+        while (!isValidInput) {
+            try {
+                System.out.printf(checkoutKioskPrompt);
+                isValidInput = true;
+                input = scanner.nextLine();
+            } catch (InputMismatchException e) {
+                System.out.printf("Mismatch Input Error. Please try again.");
+                scanner.nextLine();
+            }
         }
+        return input;
+    }
+
+//    End of Kiosk Option
+
+    public static void listAvailableBooks(Book[] books) {
+        System.out.printf("Available Books:");
+        for (Book book : books) {
+            if (book.isCheckedOut() == false) {
+
+                System.out.printf("\n ID: %d ISBN: %s Title: %s", book.getId(), book.getIsbn(), book.getTitle());
+            }
+        }
+
+
+    }
+
+    public static void listCheckoutBooks(Book[] books) {
+        System.out.println("Books currently checked out: ");
+        for (Book book : books) {
+            if (book.isCheckedOut() == true) {
+                System.out.printf("\n ID: %d ISBN: %s Title: %s Checked Out To: %s", book.getId(), book.getIsbn(), book.getTitle(), book.getCheckedOutTo());
+            }
+        }
+        String userInput = "";
+
+
+        do {
+            userInput = (userSelectedCheckoutKioskOption()).toUpperCase();
+            switch (userInput) {
+                case "C":
+                    System.out.printf("Selected C");
+                    checkInBook(books);
+                    break;
+                case "X":
+                    System.out.printf("Select X");
+                    break;
+            }
+        } while (!userInput.equalsIgnoreCase("X"));
+        System.out.printf("Thank you! Have a nice day.");
+
+
+    }
+
+
+
+
+    public static String checkInBook(Book[] books){
+        int askForBookId = Console.askForInt("What is the ID of the book?");
+        String userMessage = "";
+        String askName = "";
+        for (Book book: books){
+            if(askForBookId == book.getId()){
+                if(book.isCheckedOut() == false)
+                    userMessage = "This book is already checked in";
+                else {
+                    askName = Console.askForString("What is the book owners name");
+                    System.out.printf("\n ID: %d ISBN: %s Title: %s Checked Out To: %s", book.getId(), book.getIsbn(), book.getTitle(), book.getCheckedOutTo());
+                    if(askName.equalsIgnoreCase(book.getCheckedOutTo())){
+                        book.setCheckedOut(false);
+                        book.setCheckedOutTo(askName);
+                        userMessage = "Thank you for returning your book";
+                    }
+                }
+
+
+            }
+
+        }
+        System.out.printf("\n %s", userMessage);
+        return  userMessage + askName;
     }
 }
 
